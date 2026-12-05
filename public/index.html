@@ -26,7 +26,7 @@
         <a href="#ablauf">So funktioniert’s</a>
         <a href="#organisationen">Für Organisationen</a>
         <a href="#team">Wer wir sind</a>
-        <a class="btn" href="#kontakt">Pilotgespräch anfragen</a>
+        <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
       </nav>
     </div>
     <div class="hero-body" id="inhalt">
@@ -34,7 +34,7 @@
       <h1>Was passiert, wenn Ihre wichtigste Fachkraft morgen fehlt?</h1>
       <p class="lead">In vielen kleinen Betrieben steckt entscheidendes Wissen im Kopf weniger Personen. Wir zeigen in einem Workshop, wo das der Fall ist, und erarbeiten mit Ihnen einen Plan, es zu sichern.</p>
       <div class="actions">
-        <a class="btn" href="#kontakt">Pilotgespräch anfragen</a>
+        <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
         <a class="btn btn-ghost" href="#ablauf">So funktioniert’s</a>
       </div>
     </div>
@@ -152,6 +152,7 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
     <div class="actions">
       <button class="btn btn-navy" type="button" id="copy-btn">Text zum Weiterleiten kopieren</button>
       <a class="btn btn-navy" id="mail-link" href="mailto:">Per E-Mail weiterempfehlen</a>
+      <a class="btn" href="#kontakt" data-absender="organisation">Ihre Einschätzung senden</a>
       <!-- TODO (Team): echten Link zum 3-Fragen-Feedbackformular eintragen, dann erscheint der Button. -->
       <a class="btn" id="feedback-link" href="FEEDBACK_LINK_HIER_EINTRAGEN">Feedback geben (3 Fragen)</a>
     </div>
@@ -171,13 +172,18 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
 <!-- ============ KONTAKT ============ -->
 <section class="section white" id="kontakt" aria-labelledby="kontakt-h">
   <div class="container">
-    <h2 id="kontakt-h">Pilotgespräch anfragen</h2>
-    <p class="section-intro">Unverbindlich. Wir melden uns bei Ihnen.</p>
+    <h2 id="kontakt-h">Kontakt aufnehmen</h2>
+    <p class="section-intro">Betriebe fragen hier ein unverbindliches Pilotgespräch an. Kammern, Verbände und Beratungen schicken uns hier ihre Einschätzung. Wir melden uns bei Ihnen.</p>
     <!-- TODO (Team): action durch die Adresse Ihres Formulardienstes ersetzen (siehe README). -->
     <form class="form" id="kontakt-form" method="post" action="FORMULAR_ADRESSE_HIER_EINTRAGEN">
+      <fieldset class="choice">
+        <legend>Sie schreiben uns als *</legend>
+        <label><input type="radio" name="absender" value="betrieb" checked required><span>Betrieb <span class="hint">(Inhaber/in oder Geschäftsführung)</span></span></label>
+        <label><input type="radio" name="absender" value="organisation"><span>Kammer, Verband oder Beratung</span></label>
+      </fieldset>
       <label>Name *<input type="text" name="name" autocomplete="name" required></label>
-      <label>Betrieb *<input type="text" name="betrieb" autocomplete="organization" required></label>
-      <label>Anzahl Beschäftigte
+      <label><span><span id="org-label">Betrieb</span> *</span><input type="text" name="organisation" autocomplete="organization" required></label>
+      <label id="feld-beschaeftigte">Anzahl Beschäftigte
         <select name="beschaeftigte">
           <option value="">Bitte wählen</option>
           <option>1–9</option>
@@ -187,14 +193,20 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
       </label>
       <label>E-Mail *<input type="email" name="email" autocomplete="email" required></label>
       <label><span>Telefon <span class="hint">(optional)</span></span><input type="tel" name="telefon" autocomplete="tel"></label>
-      <label><span>Wer hat Sie auf uns aufmerksam gemacht? <span class="hint">(optional)</span></span><input type="text" name="empfehlung" id="ref" maxlength="60"></label>
-      <label><span>Nachricht <span class="hint">(optional)</span></span><textarea name="nachricht"></textarea></label>
+      <label><span>Wer hat Sie auf uns aufmerksam gemacht? <span class="hint">(optional)</span></span><input type="text" name="empfehlung" maxlength="100"></label>
+      <input type="hidden" name="ref" id="ref">
+      <label><span><span id="msg-label">Nachricht</span> <span class="hint">(optional)</span></span>
+        <span class="field-hint" id="msg-hint" hidden>Zum Beispiel: Ist das Thema für Ihre Mitglieder oder Kunden relevant? Würden Sie uns weiterempfehlen?</span>
+        <textarea name="nachricht" aria-describedby="msg-hint"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" name="datenschutz" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. *</span></label>
-      <div><button class="btn" type="submit">Anfrage senden</button></div>
+      <p class="notice" id="ref-note" hidden></p>
+      <div><button class="btn" type="submit" id="submit-btn">Anfrage senden</button></div>
       <div class="msg ok" id="form-ok" role="status">Vielen Dank! Wir melden uns bei Ihnen.</div>
       <div class="msg err" id="form-err" role="alert"></div>
     </form>
+    <!-- TODO (Team): echte Kontakt-E-Mail an beiden Stellen eintragen, dann erscheint die Zeile. -->
+    <p class="notice" id="kontakt-mail-p" hidden>Lieber per E-Mail? Schreiben Sie uns an <a id="kontakt-mail" href="mailto:KONTAKT_EMAIL_HIER_EINTRAGEN">KONTAKT_EMAIL_HIER_EINTRAGEN</a>.</p>
   </div>
 </section>
 
