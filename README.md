@@ -55,7 +55,8 @@ Open the repo in Claude Code (it reads `CLAUDE.md` automatically) and give it, o
 1. "Read CLAUDE.md and public/style.html. Then run the site locally and check it at 390 px and 1280 px width."
 2. "Connect the contact form: I created a form at [service] and its address is [URL]. Put it in the form's `action` and check that a test submission works."
 3. "Replace the feedback link placeholder in index.html with [URL of the 3-question form]."
-4. "Fill the Impressum and Datenschutz placeholders with these details: [details]. Keep the ENTWURF notes until we have had them checked."
+4. "Replace KONTAKT_EMAIL_HIER_EINTRAGEN in index.html (href and link text) with [team e-mail address]."
+5. "Fill the Impressum and Datenschutz placeholders with these details: [details]. Keep the ENTWURF notes until we have had them checked."
 
 ### Part D: Everyday workflow for the team
 
@@ -71,11 +72,12 @@ In both cases: check the **preview link** Cloudflare adds to the pull request, t
 
 - [ ] Contact form connected and a test submission arrives
 - [ ] Feedback link set (the button stays hidden until you do)
+- [ ] Contact e-mail set (the "Lieber per E-Mail?" line stays hidden until you do)
 - [ ] Impressum and Datenschutz filled in and checked
 - [ ] Domain decided (check trademark and .de domain first); until then the `.pages.dev` address works
 - [ ] Team names and photos added (with each person's consent), and check whether TU München may be named publicly
 - [ ] `noindex` removed only when the team decides to be findable by search engines
-- [ ] A separate link per organisation, for example `https://YOUR-ADDRESS/?ref=ihk-muenchen`. The code appears in the form's "Wer hat Sie auf uns aufmerksam gemacht?" field.
+- [ ] A separate link per organisation, for example `https://YOUR-ADDRESS/?ref=ihk-muenchen`. The code is sent in the hidden form field `ref`; the visitor sees a short note that it is sent along. Organisations that send their assessment through the form arrive with `absender=organisation`, so you can count them separately.
 
 ## Notes
 

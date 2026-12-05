@@ -54,6 +54,17 @@
   <h2>Form field</h2>
   <div class="form"><label>Label *<input type="text" value="Beispiel"></label></div>
 
+  <h2>Choice (radio group)</h2>
+  <p class="muted">Used in the contact form to pick the audience. Each option is a full-width, 44 px tall tap target; the selected one gets a navy border and tint background.</p>
+  <div class="form">
+    <fieldset class="choice">
+      <legend>Sie schreiben uns als *</legend>
+      <label><input type="radio" name="demo" checked><span>Betrieb <span class="hint">(Inhaber/in oder Geschäftsführung)</span></span></label>
+      <label><input type="radio" name="demo"><span>Kammer, Verband oder Beratung</span></label>
+    </fieldset>
+    <label><span>Ihre Einschätzung <span class="hint">(optional)</span></span><span class="field-hint">Field hint: a short example shown under the label.</span><textarea></textarea></label>
+  </div>
+
   <h2>Rules</h2>
   <ul>
     <li>Tone: respectful, plain, formal "Sie". No invented numbers, testimonials, client logos or partner claims.</li>

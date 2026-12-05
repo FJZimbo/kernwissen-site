@@ -2,11 +2,33 @@
 (function () {
   "use strict";
 
-  // 1) Referral code from the link (?ref=ihk-muenchen) -> pre-fills the form field.
+  // 1) Referral code from the link (?ref=ihk-muenchen) -> pre-fills the hidden form field #ref.
+  //    The visible "Wer hat Sie auf uns aufmerksam gemacht?" field stays free text, so a visitor
+  //    cannot overwrite the code by accident. A short note tells them the code is sent along.
   var params = new URLSearchParams(window.location.search);
   var ref = (params.get("ref") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 60);
   var refField = document.getElementById("ref");
-  if (refField && ref) { refField.value = ref; }
+  var refNote = document.getElementById("ref-note");
+  if (refField && ref) {
+    refField.value = ref;
+    if (refNote) {
+      refNote.textContent = "Sie sind über einen Empfehlungslink zu uns gekommen (Kennung: " + ref + "). Diese Kennung senden wir mit Ihrer Anfrage mit.";
+      refNote.hidden = false;
+    }
+  }
+
+  // Direct contact e-mail: stays hidden until a real address replaces the placeholder in index.html.
+  var contactMail = document.getElementById("kontakt-mail");
+  var contactAddress = "";
+  if (contactMail) {
+    var mailHref = contactMail.getAttribute("href");
+    if (mailHref.indexOf("HIER_EINTRAGEN") === -1) {
+      contactAddress = mailHref.replace(/^mailto:/, "");
+      document.getElementById("kontakt-mail-p").hidden = false;
+    } else {
+      console.warn("Kernwissen: kontakt-mail still has the placeholder address (see README).");
+    }
+  }
 
   // 2) Link that partners can forward (keeps the ref code of the link they received).
   var url = window.location.origin + window.location.pathname + (ref ? "?ref=" + ref : "");
@@ -52,6 +74,33 @@
   var form = document.getElementById("kontakt-form");
   var ok = document.getElementById("form-ok");
   var err = document.getElementById("form-err");
+  var mailHint = contactAddress ? " Sie erreichen uns auch per E-Mail an " + contactAddress + "." : "";
+
+  // 4a) Two audiences: businesses ask for a pilot talk, organisations send their assessment.
+  function setAbsender(value) {
+    if (!form) { return; }
+    var isOrg = value === "organisation";
+    var radio = form.querySelector('input[name="absender"][value="' + value + '"]');
+    if (radio) { radio.checked = true; }
+    document.getElementById("org-label").textContent = isOrg ? "Organisation" : "Betrieb";
+    var size = document.getElementById("feld-beschaeftigte");
+    size.hidden = isOrg;
+    size.querySelector("select").disabled = isOrg;
+    document.getElementById("msg-label").textContent = isOrg ? "Ihre Einschätzung" : "Nachricht";
+    document.getElementById("msg-hint").hidden = !isOrg;
+    document.getElementById("submit-btn").textContent = isOrg ? "Einschätzung senden" : "Anfrage senden";
+  }
+  if (form) {
+    form.querySelectorAll('input[name="absender"]').forEach(function (r) {
+      r.addEventListener("change", function () { setAbsender(r.value); });
+    });
+    document.querySelectorAll("a[data-absender]").forEach(function (a) {
+      a.addEventListener("click", function () { setAbsender(a.getAttribute("data-absender")); });
+    });
+    var checked = form.querySelector('input[name="absender"]:checked');
+    setAbsender(checked ? checked.value : "betrieb");
+  }
+
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -59,7 +108,8 @@
       err.classList.remove("show");
       var action = form.getAttribute("action");
       if (action.indexOf("HIER_EINTRAGEN") !== -1) {
-        err.textContent = "Das Formular ist noch nicht verbunden (siehe README, Schritt Formular).";
+        console.warn("Kernwissen: form action still has the placeholder URL (see README, step: contact form).");
+        err.textContent = "Das Formular ist noch nicht freigeschaltet. Bitte versuchen Sie es in einigen Tagen noch einmal." + mailHint;
         err.classList.add("show");
         return;
       }
@@ -69,14 +119,16 @@
         headers: { Accept: "application/json" }
       }).then(function (res) {
         if (res.ok) {
+          var absender = form.querySelector('input[name="absender"]:checked').value;
           form.reset();
+          setAbsender(absender);
           if (refField && ref) { refField.value = ref; }
           ok.classList.add("show");
         } else {
           throw new Error("bad status");
         }
       }).catch(function () {
-        err.textContent = "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie uns direkt per E-Mail.";
+        err.textContent = "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal." + mailHint;
         err.classList.add("show");
       });
     });
