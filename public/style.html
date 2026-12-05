@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernwissen style guide</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="container legal" style="max-width:var(--max)">
+  <p><a href="index.html">← Back to the landing page</a></p>
+  <h1>Kernwissen style guide</h1>
+  <p class="muted">This page is the shared reference for everyone designing or building the site. All values come from <code>css/tokens.css</code>. Change a token there and it changes everywhere. Page copy is German and uses the formal "Sie".</p>
+
+  <h2>Colours</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background:var(--navy)"></div><div><strong>Navy</strong><br><code>--navy</code> #1F4E79<br>Hero, headings, links</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div><strong>Paper</strong><br><code>--paper</code> #F7F9FB<br>Page background</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div><strong>Ink</strong><br><code>--ink</code> #1B2733<br>Body text</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div><strong>Amber</strong><br><code>--amber</code> #E8A33D<br>Buttons and highlights only, never text</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--tint)"></div><div><strong>Tint</strong><br><code>--tint</code> #E3ECF4<br>Soft sections, tags</div></div>
+    <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div><strong>Muted</strong><br><code>--muted</code> #4A5968<br>Secondary text</div></div>
+  </div>
+
+  <h2>Typography</h2>
+  <p class="muted">Headings: Manrope 700. Text: Public Sans 400 and 600. Both are self-hosted in <code>fonts/</code>.</p>
+  <div class="card">
+    <h1>Heading 1 – Was passiert, wenn…</h1>
+    <h2>Heading 2 – So funktioniert’s</h2>
+    <h3>Heading 3 – Workshop im Betrieb</h3>
+    <p>Body text: Wir zeigen in einem Workshop, wo kritisches Wissen an einzelnen Personen hängt, und erarbeiten einen Plan, es zu sichern.</p>
+    <p class="muted">Secondary text for hints and captions.</p>
+  </div>
+
+  <h2>Buttons</h2>
+  <div class="actions">
+    <a class="btn" href="#">Primary (amber)</a>
+    <a class="btn btn-navy" href="#">Secondary (navy)</a>
+  </div>
+  <div class="hero on-dark" style="padding:1.5rem;border-radius:var(--radius);margin-top:1rem"><a class="btn" href="#">On navy</a> <a class="btn btn-ghost" href="#">Ghost on navy</a></div>
+
+  <h2>Cards, steps, tags</h2>
+  <div class="grid-3">
+    <div class="card"><h3>Card title</h3><p>Card text in a white box with a thin border.</p></div>
+  </div>
+  <p></p>
+  <ol class="steps"><li><h3>Step title</h3><p>Numbered step.</p></li></ol>
+  <p></p>
+  <ul class="tags"><li>Tag one</li><li>Tag two</li></ul>
+
+  <h2>Form field</h2>
+  <div class="form"><label>Label *<input type="text" value="Beispiel"></label></div>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>Tone: respectful, plain, formal "Sie". No invented numbers, testimonials, client logos or partner claims.</li>
+    <li>Amber is a fill colour only, because it is too light for text on paper.</li>
+    <li>No external requests (fonts, scripts, trackers) without agreement from the whole team.</li>
+    <li>Touch targets at least 44 px, text contrast at least 4.5:1, and it must work on a phone first.</li>
+  </ul>
+</div>
+</body>
+</html>

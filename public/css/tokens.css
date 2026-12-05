@@ -1,0 +1,50 @@
+/* ==========================================================
+   Kernwissen – design tokens (single source of truth)
+   Change a value here and it changes everywhere.
+   Palette: "Clear Blue". Fonts are self-hosted (no Google request).
+   ========================================================== */
+
+@font-face {
+  font-family: "Manrope";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/manrope-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/public-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/public-sans-600.woff2") format("woff2");
+}
+
+:root {
+  /* Colours */
+  --navy: #1F4E79;        /* primary: hero, headings, links */
+  --navy-deep: #17405F;   /* hover state of navy buttons */
+  --paper: #F7F9FB;       /* page background */
+  --ink: #1B2733;         /* body text */
+  --amber: #E8A33D;       /* accent: buttons and highlights, never as text colour */
+  --amber-dark: #D4912A;  /* hover state of amber buttons */
+  --tint: #E3ECF4;        /* soft section background, tags */
+  --muted: #4A5968;       /* secondary text */
+  --line: #D5DEE8;        /* borders */
+  --field: #6F8296;       /* form field borders */
+  --white: #FFFFFF;
+
+  /* Fonts */
+  --font-head: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Shape and layout */
+  --radius: 14px;
+  --max: 1120px;
+}
