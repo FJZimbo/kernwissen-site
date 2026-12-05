@@ -146,3 +146,70 @@ code { background: var(--tint); padding: 0.1rem 0.4rem; border-radius: 6px; font
 .form .choice label:has(input:checked) { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); background: var(--tint); }
 .choice input { width: 1.2rem; height: 1.2rem; flex: none; margin: 0; accent-color: var(--navy); }
 .form .field-hint { font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+
+/* Hero: text + knowledge-network demo */
+.hero-grid { display: grid; gap: 2.5rem; max-width: none; }
+.hero-text { max-width: 640px; }
+@media (min-width: 960px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 3.5rem; } }
+
+.netdemo { margin: 0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius); padding: 1.1rem 1.1rem 1.25rem; }
+.netdemo-title { font-size: 0.9rem; font-weight: 600; color: var(--tint); margin: 0 0 0.5rem; }
+.net { display: block; width: 100%; height: auto; overflow: visible; }
+.net text { font-family: var(--font-body); }
+.net .links line { stroke: var(--tint); stroke-width: 2; transition: opacity 0.5s, stroke-dashoffset 0.6s; }
+.net .l-a { opacity: 0.75; }
+.net .l-keep { opacity: 0.5; }
+.net .links .l-new { stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 400; stroke-dashoffset: 400; opacity: 0; }
+.net .task rect { fill: rgba(255, 255, 255, 0.1); stroke: var(--tint); stroke-width: 1.5; transition: fill 0.4s, stroke-dasharray 0.4s; }
+.net .task text { fill: var(--white); font-size: 16px; }
+.net .badge { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.3s, transform 0.3s; }
+.net .badge circle { fill: var(--amber); }
+.net .badge text { fill: var(--ink); font-size: 15px; font-weight: 700; font-family: var(--font-head); }
+.net .person circle { fill: var(--tint); stroke: var(--white); stroke-width: 2; transition: fill 0.4s, stroke-dasharray 0.4s; }
+.net .person text { fill: var(--ink); font-family: var(--font-head); font-weight: 700; font-size: 22px; transition: fill 0.4s; }
+.net .person-a circle { fill: var(--amber); stroke: none; }
+.net .gone { fill: var(--tint); font-size: 13px; font-weight: 600; opacity: 0; transition: opacity 0.4s; }
+
+/* State 2 and 3: person A is gone, its links break */
+.netdemo[data-state="2"] .l-a, .netdemo[data-state="3"] .l-a { opacity: 0.18; stroke-dasharray: 4 8; }
+.netdemo[data-state="2"] .person-a circle, .netdemo[data-state="3"] .person-a circle { fill: transparent; stroke: var(--tint); stroke-width: 2; stroke-dasharray: 5 5; }
+.netdemo[data-state="2"] .person-a text, .netdemo[data-state="3"] .person-a text { fill: var(--tint); }
+.netdemo[data-state="2"] .gone, .netdemo[data-state="3"] .gone { opacity: 1; }
+/* State 2: the affected tasks have no one left */
+.netdemo[data-state="2"] .task-risk rect { fill: transparent; stroke-dasharray: 6 5; }
+.netdemo[data-state="2"] .badge { opacity: 1; transform: scale(1); }
+/* State 3: B and C have taken over */
+.netdemo[data-state="3"] .l-a { opacity: 0; }
+.netdemo[data-state="3"] .links .l-new { opacity: 1; stroke-dashoffset: 0; }
+
+.netdemo-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-top: 0.9rem; background: rgba(0, 0, 0, 0.18); padding: 0.3rem; border-radius: 12px; }
+.netdemo-controls button { font: inherit; font-weight: 600; font-size: 0.95rem; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--tint); cursor: pointer; }
+.netdemo-controls button:hover { background: rgba(255, 255, 255, 0.1); }
+.netdemo-controls button[aria-pressed="true"] { background: var(--paper); color: var(--navy); }
+.netdemo figcaption { margin-top: 0.85rem; color: var(--paper); min-height: 3.2em; }
+.netdemo figcaption span { display: none; }
+.netdemo[data-state="1"] [data-caption="1"], .netdemo[data-state="2"] [data-caption="2"], .netdemo[data-state="3"] [data-caption="3"] { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .net *, .net .links line, .net .badge { transition: none !important; }
+}
+
+/* Steps: network icons, kicker, result */
+.steps-flow li { display: flex; flex-direction: column; position: relative; }
+.steps-flow li::before { display: none; }
+.steps-flow .mini { width: 100%; max-width: 200px; height: auto; margin-bottom: 1rem; }
+.mini .m-links line { stroke: var(--navy); stroke-width: 2; opacity: 0.55; }
+.mini .m-links .m-new { stroke: var(--amber-dark); stroke-width: 2.5; opacity: 1; }
+.mini .m-task { fill: var(--white); stroke: var(--field); stroke-width: 1.5; }
+.mini .m-a { fill: var(--amber); }
+.mini .m-b { fill: var(--tint); stroke: var(--navy); stroke-width: 2; }
+.mini .m-ring { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 4 4; }
+.mini .m-badge { fill: var(--amber); }
+.mini .m-num { fill: var(--ink); font-family: var(--font-head); font-weight: 700; font-size: 11px; text-anchor: middle; }
+.step-kicker { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin: 0 0 0.35rem; text-transform: none; }
+.step-result { margin-top: auto !important; padding: 0.8rem 1rem; background: var(--tint); border-radius: 10px; font-size: 0.98rem; }
+.steps-flow li > p:not(.step-kicker):not(.step-result) { margin-bottom: 1rem; }
+@media (min-width: 900px) {
+  .steps-flow { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .steps-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -1.55rem; top: 3.2rem; color: var(--navy); font-weight: 700; font-size: 1.3rem; }
+}

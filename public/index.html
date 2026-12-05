@@ -29,14 +29,54 @@
         <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
       </nav>
     </div>
-    <div class="hero-body" id="inhalt">
-      <span class="pill">Pilotphase: Wir suchen Betriebe für erste Test-Gespräche</span>
-      <h1>Was passiert, wenn Ihre wichtigste Fachkraft morgen fehlt?</h1>
-      <p class="lead">In vielen kleinen Betrieben steckt entscheidendes Wissen im Kopf weniger Personen. Wir zeigen in einem Workshop, wo das der Fall ist, und erarbeiten mit Ihnen einen Plan, es zu sichern.</p>
-      <div class="actions">
-        <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
-        <a class="btn btn-ghost" href="#ablauf">So funktioniert’s</a>
+    <div class="hero-body hero-grid" id="inhalt">
+      <div class="hero-text">
+        <span class="pill">Pilotphase: Wir suchen Betriebe für erste Test-Gespräche</span>
+        <h1>Was passiert, wenn Ihre wichtigste Fachkraft morgen fehlt?</h1>
+        <p class="lead">In vielen kleinen Betrieben hängt entscheidendes Wissen an einer einzigen Person. Fällt sie aus, reißt das Netz. Wir machen sichtbar, wo das bei Ihnen der Fall ist, und erarbeiten mit Ihnen einen Plan, das Wissen auf mehrere Schultern zu verteilen.</p>
+        <div class="actions">
+          <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
+          <a class="btn btn-ghost" href="#ablauf">So funktioniert’s</a>
+        </div>
       </div>
+      <!-- Knowledge-network demo: data-state 1 = today, 2 = person A drops out, 3 = after the transfer plan. Logic in js/site.js. -->
+      <figure class="netdemo" id="netdemo" data-state="2">
+        <p class="netdemo-title">Schema: Ihr Wissensnetz</p>
+        <svg class="net" viewBox="0 0 384 340" aria-hidden="true" focusable="false">
+            <g class="links">
+<line class="l-a" x1="82" y1="94" x2="168" y2="40"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="94"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="148"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="202"/>
+<line class="l-keep" x1="76" y1="214" x2="168" y2="256"/>
+<line class="l-keep" x1="76" y1="300" x2="168" y2="310"/>
+<line class="l-new" x1="76" y1="214" x2="168" y2="40"/>
+<line class="l-new" x1="76" y1="300" x2="168" y2="94"/>
+<line class="l-new" x1="76" y1="214" x2="168" y2="148"/>
+<line class="l-new" x1="76" y1="300" x2="168" y2="202"/>
+            </g>
+<g class="task task-risk"><rect x="168" y="22" width="198" height="36" rx="18"/><text x="184" y="45">Anlage einstellen</text><g class="badge"><circle cx="364" cy="23" r="11"/><text x="364" y="28" text-anchor="middle">!</text></g></g>
+<g class="task task-risk"><rect x="168" y="76" width="198" height="36" rx="18"/><text x="184" y="99">Angebote kalkulieren</text><g class="badge"><circle cx="364" cy="77" r="11"/><text x="364" y="82" text-anchor="middle">!</text></g></g>
+<g class="task task-risk"><rect x="168" y="130" width="198" height="36" rx="18"/><text x="184" y="153">Stammkunden</text><g class="badge"><circle cx="364" cy="131" r="11"/><text x="364" y="136" text-anchor="middle">!</text></g></g>
+<g class="task task-risk"><rect x="168" y="184" width="198" height="36" rx="18"/><text x="184" y="207">Lieferanten</text><g class="badge"><circle cx="364" cy="185" r="11"/><text x="364" y="190" text-anchor="middle">!</text></g></g>
+<g class="task"><rect x="168" y="238" width="198" height="36" rx="18"/><text x="184" y="261">Rechnungen</text></g>
+<g class="task"><rect x="168" y="292" width="198" height="36" rx="18"/><text x="184" y="315">Material bestellen</text></g>
+            <g class="person person-a"><circle cx="52" cy="94" r="30"/><text x="52" y="102" text-anchor="middle">A</text></g>
+            <text class="gone" x="52" y="146" text-anchor="middle">fällt aus</text>
+            <g class="person"><circle cx="52" cy="214" r="24"/><text x="52" y="221" text-anchor="middle">B</text></g>
+            <g class="person"><circle cx="52" cy="300" r="24"/><text x="52" y="307" text-anchor="middle">C</text></g>
+          </svg>
+        <div class="netdemo-controls" role="group" aria-label="Schema Schritt für Schritt ansehen" hidden>
+          <button type="button" data-step="1" aria-pressed="false">Heute</button>
+          <button type="button" data-step="2" aria-pressed="true">Ausfall</button>
+          <button type="button" data-step="3" aria-pressed="false">Mit Plan</button>
+        </div>
+        <figcaption id="netdemo-caption">
+          <span data-caption="1">Heute: Person A trägt vier von sechs wichtigen Aufgaben allein.</span>
+          <span data-caption="2"><strong>Person A fällt aus:</strong> Für vier Aufgaben weiß niemand mehr, wie es geht.</span>
+          <span data-caption="3"><strong>Mit Plan:</strong> Das Wissen ist auf mehrere Personen verteilt. Fällt A aus, hält das Netz.</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -45,46 +85,17 @@
 
 <!-- ============ PROBLEM ============ -->
 <section class="section" aria-labelledby="problem">
-  <div class="container split">
+  <div class="container">
     <div>
       <h2 id="problem">Wissen, das an einzelnen Personen hängt</h2>
       <p class="section-intro">Das fällt oft erst auf, wenn jemand ausfällt oder in den Ruhestand geht. Typische Beispiele:</p>
-      <div class="grid-3" style="grid-template-columns:1fr;">
+      <div class="grid-3">
         <!-- TODO (Team): Beispiele mit echten Aussagen aus den Interviews ersetzen, sobald vorhanden. -->
         <div class="card"><h3>Die Einstellung</h3><p>Wie eine Anlage bei bestimmten Bedingungen eingestellt wird, weiß nur eine Mitarbeiterin. Aufgeschrieben ist es nirgends.</p></div>
         <div class="card"><h3>Die Entscheidung</h3><p>Wie ein Angebot kalkuliert wird, entscheidet seit Jahren die Chefin oder der Chef aus Erfahrung.</p></div>
         <div class="card"><h3>Der Kontakt</h3><p>Wichtige Kunden und Lieferanten kennen nur eine Person persönlich.</p></div>
       </div>
     </div>
-    <figure class="figure">
-      <svg viewBox="0 0 420 290" role="img" aria-label="Schema: Person A trägt drei kritische Aufgaben, Person B nur eine." width="420" height="290">
-        <g stroke="#1F4E79" stroke-width="2" opacity="0.55">
-          <line x1="102" y1="110" x2="240" y2="40"/>
-          <line x1="102" y1="110" x2="240" y2="110"/>
-          <line x1="102" y1="110" x2="240" y2="180"/>
-          <line x1="102" y1="250" x2="240" y2="250"/>
-        </g>
-        <g fill="#FFFFFF" stroke="#6F8296" stroke-width="1.5">
-          <rect x="240" y="20" width="170" height="40" rx="10"/>
-          <rect x="240" y="90" width="170" height="40" rx="10"/>
-          <rect x="240" y="160" width="170" height="40" rx="10"/>
-          <rect x="240" y="230" width="170" height="40" rx="10"/>
-        </g>
-        <g font-family="Public Sans, system-ui, sans-serif" font-size="13.5" fill="#1B2733">
-          <text x="252" y="45">Anlage einstellen</text>
-          <text x="252" y="115">Angebote kalkulieren</text>
-          <text x="252" y="185">Stammkunden-Kontakt</text>
-          <text x="252" y="255">Rechnungen schreiben</text>
-        </g>
-        <circle cx="70" cy="110" r="32" fill="#E8A33D"/>
-        <circle cx="70" cy="250" r="32" fill="#E3ECF4" stroke="#1F4E79" stroke-width="2"/>
-        <g font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="700" fill="#1B2733" text-anchor="middle">
-          <text x="70" y="118">A</text>
-          <text x="70" y="258">B</text>
-        </g>
-      </svg>
-      <figcaption>Ein Schema: Fällt Person A aus, sind gleich drei kritische Aufgaben betroffen.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -92,19 +103,28 @@
 <section class="section alt" id="ablauf" aria-labelledby="ablauf-h">
   <div class="container">
     <h2 id="ablauf-h">So funktioniert’s</h2>
-    <p class="section-intro">In drei Schritten von der Frage „Wer weiß was?“ zu einem konkreten Plan.</p>
-    <ol class="steps">
+    <p class="section-intro">In drei Schritten von der Frage „Wer weiß was?“ zu einem Wissensnetz, das den Ausfall einer Person verkraftet.</p>
+    <ol class="steps steps-flow">
       <li>
-        <h3>Workshop im Betrieb</h3>
-        <p>Gemeinsam mit Geschäftsführung und Schlüsselpersonen erfassen wir Aufgaben, Entscheidungen und Kundenbeziehungen, die an einzelnen Personen hängen, und schätzen ein, was bei einem Ausfall verloren ginge.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line x1="40" y1="30" x2="96" y2="16"/><line x1="40" y1="30" x2="96" y2="45"/><line x1="40" y1="30" x2="96" y2="74"/><line x1="40" y1="74" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-ring" cx="26" cy="30" r="20"/><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/></svg>
+        <p class="step-kicker">Schritt 1 · Workshop im Betrieb</p>
+        <h3>Wissensnetz sichtbar machen</h3>
+        <p>Gemeinsam mit Geschäftsführung und Schlüsselpersonen erfassen wir, welche Aufgaben, Entscheidungen und Kundenbeziehungen an einzelnen Personen hängen, und schätzen ein, was bei einem Ausfall verloren ginge.</p>
+        <p class="step-result"><strong>Ergebnis:</strong> Sie sehen auf einen Blick, wer was weiß und wo nur eine Person das Wissen trägt.</p>
       </li>
       <li>
-        <h3>Priorisierter Transferplan</h3>
-        <p>Sie erhalten einen Plan: Welches Wissen wird zuerst weitergegeben, an wen und in welcher Form? Abgestimmt auf Ihren Betrieb.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line x1="40" y1="30" x2="96" y2="16"/><line x1="40" y1="30" x2="96" y2="45"/><line x1="40" y1="30" x2="96" y2="74"/><line x1="40" y1="74" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-badge" cx="148" cy="16" r="9"/><text class="m-num" x="148" y="20">1</text><circle class="m-badge" cx="148" cy="45" r="9"/><text class="m-num" x="148" y="49">2</text><circle class="m-badge" cx="148" cy="74" r="9"/><text class="m-num" x="148" y="78">3</text><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/></svg>
+        <p class="step-kicker">Schritt 2 · Transferplan</p>
+        <h3>Schwachstellen priorisieren</h3>
+        <p>Nicht alles ist gleich dringend. Wir legen mit Ihnen fest, welches Wissen zuerst weitergegeben wird, an wen und in welcher Form, abgestimmt auf Ihren Betrieb.</p>
+        <p class="step-result"><strong>Ergebnis:</strong> Ein priorisierter Plan mit klarer Reihenfolge.</p>
       </li>
       <li>
-        <h3>Umsetzung nach Bedarf</h3>
-        <p>Auf Wunsch unterstützen weitere Bausteine die Weitergabe, zum Beispiel digitale Werkzeuge.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line x1="40" y1="30" x2="96" y2="16"/><line x1="40" y1="30" x2="96" y2="45"/><line x1="40" y1="74" x2="96" y2="74"/><line class="m-new" x1="40" y1="74" x2="96" y2="16"/><line class="m-new" x1="40" y1="74" x2="96" y2="45"/><line class="m-new" x1="40" y1="30" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/></svg>
+        <p class="step-kicker">Schritt 3 · Umsetzung nach Bedarf</p>
+        <h3>Wissen verteilen</h3>
+        <p>Das Wissen wird Schritt für Schritt an weitere Personen weitergegeben. Auf Wunsch helfen dabei zusätzliche Bausteine, die wir gerade entwickeln.</p>
+        <p class="step-result"><strong>Ziel:</strong> Wichtiges Wissen liegt auf mehreren Schultern. Fällt jemand aus, hält das Netz.</p>
       </li>
     </ol>
   </div>

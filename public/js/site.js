@@ -133,4 +133,31 @@
       });
     });
   }
+  // 5) Knowledge-network demo in the hero: cycles today -> A drops out -> with plan.
+  //    Any click on a step stops the automatic cycle. No automatic cycle with reduced motion.
+  var demo = document.getElementById("netdemo");
+  if (demo) {
+    var controls = demo.querySelector(".netdemo-controls");
+    var stepBtns = demo.querySelectorAll("[data-step]");
+    var caption = document.getElementById("netdemo-caption");
+    var timer = null;
+    var showStep = function (n) {
+      demo.setAttribute("data-state", String(n));
+      stepBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-step") === String(n) ? "true" : "false"); });
+    };
+    controls.hidden = false;
+    stepBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (timer) { clearInterval(timer); timer = null; }
+        caption.setAttribute("aria-live", "polite");
+        showStep(Number(b.getAttribute("data-step")));
+      });
+    });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      var current = 1;
+      showStep(1);
+      timer = setInterval(function () { current = current % 3 + 1; showStep(current); }, 3500);
+    }
+  }
 })();
