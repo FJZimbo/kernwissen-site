@@ -211,7 +211,6 @@
     if (heroCta && "IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         topbar.classList.toggle("show-cta", !entries[0].isIntersecting);
-        document.documentElement.classList.toggle("past-hero", !entries[0].isIntersecting);
       }, { rootMargin: "-72px 0px 0px 0px" }).observe(heroCta);
     } else {
       topbar.classList.add("show-cta");

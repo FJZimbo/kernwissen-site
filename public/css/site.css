@@ -314,13 +314,12 @@ code { background: var(--tint); padding: 0.1rem 0.4rem; border-radius: 6px; font
 .motion .hero-text > :nth-child(4) { animation-delay: 0.4s; }
 .motion .netdemo { animation-delay: 0.35s; }
 .motion .hero-bg { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
-/* Background net is drawn by scroll position (js/site.js adds .on to each line/dot as it comes into view)
-   and fades out once the header bar shows its button (.past-hero on <html>). */
+/* Background net is drawn by scroll position (js/site.js adds .on to each line/dot as it comes into view).
+   It stays visible and simply scrolls away with the hero. */
 .motion .hero-bg line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s ease-out; }
 .motion .hero-bg line.on { stroke-dashoffset: 0; }
 .motion .hero-bg circle { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.3); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
 .motion .hero-bg circle.on { opacity: 1; transform: none; }
-.past-hero .hero-bg { opacity: 0; }
 
 .motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 140ms); }
 .motion .reveal.in { opacity: 1; transform: none; }
