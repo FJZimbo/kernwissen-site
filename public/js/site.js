@@ -133,4 +133,161 @@
       });
     });
   }
+  // 5) Knowledge-network demo in the hero: builds itself once on screen, then cycles
+  //    today -> A drops out -> with plan. Any click on a step stops the cycle.
+  //    With reduced motion: no build animation, states switch without transitions.
+  var demo = document.getElementById("netdemo");
+  if (demo) {
+    var controls = demo.querySelector(".netdemo-controls");
+    var stepBtns = demo.querySelectorAll("[data-step]");
+    var caption = document.getElementById("netdemo-caption");
+    var timer = null;
+    var showStep = function (n) {
+      demo.setAttribute("data-state", String(n));
+      stepBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-step") === String(n) ? "true" : "false"); });
+    };
+    controls.hidden = false;
+    stepBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (timer) { clearTimeout(timer); }
+        timer = false;
+        demo.classList.remove("autoplay");
+        demo.classList.add("built");
+        caption.setAttribute("aria-live", "polite");
+        showStep(Number(b.getAttribute("data-step")));
+      });
+    });
+    var STEP_MS = 2200;
+    var current = 1;
+    // Switches Heute -> Ausfall -> Mit Plan -> Heute ... by itself until a visitor clicks a step.
+    var tick = function () {
+      if (timer === false) { return; }
+      demo.style.setProperty("--dur", STEP_MS + "ms");
+      demo.classList.add("autoplay");
+      timer = setTimeout(function () {
+        if (timer === false) { return; }
+        current = current % 3 + 1;
+        showStep(current);
+        tick();
+      }, STEP_MS);
+    };
+    var startCycle = function () { if (timer !== false) { tick(); } };
+    if (document.documentElement.classList.contains("motion")) {
+      // Build the schema once it is on screen, then start switching.
+      showStep(1);
+      var built = false;
+      var build = function () {
+        if (built) { return; }
+        built = true;
+        demo.classList.add("building");
+        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 1500);
+      };
+      var buildObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { buildObs.disconnect(); build(); }
+      }, { threshold: 0.25 });
+      buildObs.observe(demo);
+      setTimeout(build, 6000); // safety net, e.g. in embedded previews
+    } else {
+      // Reduced motion: no build animation, but the states still switch (without transitions).
+      showStep(1);
+      startCycle();
+    }
+  }
+  // 6) Top bar: mobile menu, shadow once scrolled, CTA only after the hero button has left the screen.
+  var topbar = document.querySelector(".topbar");
+  var menuBtn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("hauptnav");
+  if (menuBtn && nav) {
+    var setMenu = function (open) { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  }
+  if (topbar) {
+    var onScroll = function () { topbar.classList.toggle("is-stuck", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    var heroCta = document.getElementById("hero-cta");
+    if (heroCta && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        topbar.classList.toggle("show-cta", !entries[0].isIntersecting);
+      }, { rootMargin: "-72px 0px 0px 0px" }).observe(heroCta);
+    } else {
+      topbar.classList.add("show-cta");
+    }
+  }
+  // 7) Scroll animations (only when <html> has the class "motion", see index.html <head>).
+  if (document.documentElement.classList.contains("motion")) {
+    var groups = new Map();
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      var list = groups.get(el.parentNode) || [];
+      el.style.setProperty("--i", String(list.length));
+      list.push(el);
+      groups.set(el.parentNode, list);
+    });
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); revealer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { revealer.observe(el); });
+
+    // Gentle parallax for the background network in the hero.
+    var bg = document.querySelector(".hero-bg");
+    var hero = document.querySelector(".hero");
+    if (bg && hero) {
+      // Draw the background net by scroll position: what is on screen draws from top to bottom,
+      // the rest draws as it scrolls into view.
+      var bgParts = Array.prototype.map.call(bg.querySelectorAll("line, circle"), function (el) {
+        return { el: el, top: el.getBoundingClientRect().top + window.scrollY };
+      }).sort(function (a, b) { return a.top - b.top; });
+      var drawBg = function () {
+        var y = window.scrollY;
+        var limit = y + window.innerHeight * 0.9 + y * 0.3; // + parallax shift
+        bgParts.forEach(function (part) {
+          if (part.done || part.top > limit) { return; }
+          part.done = true;
+          var delay = Math.min(1.4, Math.max(0, (part.top - y) / window.innerHeight) * 1.4);
+          part.el.style.transitionDelay = delay.toFixed(2) + "s";
+          part.el.classList.add("on");
+        });
+      };
+      var startBg = function () { window.requestAnimationFrame(function () { window.requestAnimationFrame(drawBg); }); };
+      if (document.hidden) {
+        document.addEventListener("visibilitychange", function onVis() {
+          if (!document.hidden) { document.removeEventListener("visibilitychange", onVis); startBg(); }
+        });
+      } else { startBg(); }
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) { return; }
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.scrollY;
+          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px"); }
+          drawBg();
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
+  // 8) "So funktioniert's": steps light up one after another while scrolling.
+  //    Side by side (desktop), each further step needs ~220 px more scrolling; stacked (phone), each card uses its own position.
+  var stepItems = document.querySelectorAll("#steps > li");
+  if (stepItems.length && document.documentElement.classList.contains("motion")) {
+    var stepTick = false;
+    var updateSteps = function () {
+      stepTick = false;
+      var vh = window.innerHeight;
+      var sideBySide = stepItems.length > 1 && stepItems[0].offsetTop === stepItems[1].offsetTop;
+      var listTop = stepItems[0].parentNode.getBoundingClientRect().top;
+      stepItems.forEach(function (li, i) {
+        var top = sideBySide ? listTop + i * 220 : li.getBoundingClientRect().top;
+        if (top < vh * 0.78) { li.classList.add("in"); }
+      });
+    };
+    window.addEventListener("scroll", function () { if (!stepTick) { stepTick = true; window.requestAnimationFrame(updateSteps); } }, { passive: true });
+    window.addEventListener("resize", updateSteps);
+    updateSteps();
+  }
 })();

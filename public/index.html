@@ -7,6 +7,7 @@
 <meta name="description" content="Wir zeigen in einem Workshop, welches Wissen in Ihrem Betrieb an wenigen Personen hängt, und erarbeiten einen Plan, es zu sichern.">
 <!-- TODO: Diese Zeile vor dem öffentlichen Start entfernen (hält die Seite aus Suchmaschinen heraus). -->
 <meta name="robots" content="noindex">
+<script>(function(d){d.className+=" js";if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.className+=" motion";}})(document.documentElement);</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
@@ -14,77 +15,95 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<!-- ============ HERO ============ -->
-<header class="hero on-dark">
-  <div class="container">
-    <div class="site-header">
-      <a class="brand" href="#top" id="top" aria-label="Kernwissen, zur Startseite">
-        <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="215 62" transform="rotate(-60 60 60)"/><circle cx="60" cy="60" r="18" fill="#E8A33D"/></svg>
-        Kernwissen
-      </a>
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#ablauf">So funktioniert’s</a>
-        <a href="#organisationen">Für Organisationen</a>
-        <a href="#team">Wer wir sind</a>
-        <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
-      </nav>
-    </div>
-    <div class="hero-body" id="inhalt">
-      <span class="pill">Pilotphase: Wir suchen Betriebe für erste Test-Gespräche</span>
-      <h1>Was passiert, wenn Ihre wichtigste Fachkraft morgen fehlt?</h1>
-      <p class="lead">In vielen kleinen Betrieben steckt entscheidendes Wissen im Kopf weniger Personen. Wir zeigen in einem Workshop, wo das der Fall ist, und erarbeiten mit Ihnen einen Plan, es zu sichern.</p>
-      <div class="actions">
-        <a class="btn" href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen</a>
-        <a class="btn btn-ghost" href="#ablauf">So funktioniert’s</a>
-      </div>
-    </div>
+<!-- ============ TOP BAR ============ -->
+<header class="topbar on-dark" id="top">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Kernwissen, zum Seitenanfang">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="215 62" transform="rotate(-60 60 60)"/><circle cx="60" cy="60" r="18" fill="#E8A33D"/></svg>
+      Kernwissen
+    </a>
+    <nav class="nav" id="hauptnav" aria-label="Hauptnavigation">
+      <a href="#ablauf">So funktioniert’s</a>
+      <a href="#organisationen">Für Organisationen</a>
+      <a href="#team">Wer wir sind</a>
+    </nav>
+    <!-- Appears only once the hero button has scrolled out of view, so it is never shown twice. -->
+    <a class="btn btn-sm topbar-cta" href="#kontakt" data-absender="betrieb" aria-label="Pilotgespräch anfragen"><span class="cta-long">Pilotgespräch anfragen</span><span class="cta-short" aria-hidden="true">Anfragen</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menü</span></button>
   </div>
 </header>
 
-<main>
+<main id="inhalt">
+
+<!-- ============ HERO ============ -->
+<section class="hero on-dark" aria-labelledby="hero-h">
+  <svg class="hero-bg" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="bg-lines"><line pathLength="1" x1="453" y1="115" x2="498" y2="22"/><line pathLength="1" x1="453" y1="115" x2="309" y2="172"/><line pathLength="1" x1="911" y1="55" x2="767" y2="48"/><line pathLength="1" x1="911" y1="55" x2="825" y2="200"/><line pathLength="1" x1="750" y1="278" x2="825" y2="200"/><line pathLength="1" x1="750" y1="278" x2="634" y2="228"/><line pathLength="1" x1="81" y1="386" x2="6" y2="318"/><line pathLength="1" x1="81" y1="386" x2="55" y2="508"/><line pathLength="1" x1="98" y1="69" x2="0" y2="115"/><line pathLength="1" x1="98" y1="69" x2="173" y2="170"/><line pathLength="1" x1="594" y1="628" x2="540" y2="508"/><line pathLength="1" x1="594" y1="628" x2="664" y2="505"/><line pathLength="1" x1="173" y1="170" x2="235" y2="89"/><line pathLength="1" x1="173" y1="170" x2="142" y2="276"/><line pathLength="1" x1="878" y1="720" x2="914" y2="608"/><line pathLength="1" x1="878" y1="720" x2="735" y2="665"/><line pathLength="1" x1="1367" y1="35" x2="1160" y2="123"/><line pathLength="1" x1="1202" y1="220" x2="1160" y2="123"/><line pathLength="1" x1="1202" y1="220" x2="1177" y2="364"/><line pathLength="1" x1="432" y1="620" x2="363" y2="526"/><line pathLength="1" x1="432" y1="620" x2="540" y2="508"/><line pathLength="1" x1="253" y1="442" x2="363" y2="526"/><line pathLength="1" x1="253" y1="442" x2="234" y2="587"/><line pathLength="1" x1="894" y1="283" x2="825" y2="200"/><line pathLength="1" x1="894" y1="283" x2="1021" y2="219"/><line pathLength="1" x1="767" y1="48" x2="825" y2="200"/><line pathLength="1" x1="767" y1="48" x2="634" y2="228"/><line pathLength="1" x1="440" y1="445" x2="363" y2="526"/><line pathLength="1" x1="440" y1="445" x2="540" y2="508"/><line pathLength="1" x1="634" y1="228" x2="549" y2="303"/><line pathLength="1" x1="634" y1="228" x2="652" y2="368"/><line pathLength="1" x1="1112" y1="531" x2="1070" y2="435"/><line pathLength="1" x1="1112" y1="531" x2="1259" y2="593"/><line pathLength="1" x1="735" y1="665" x2="664" y2="505"/><line pathLength="1" x1="735" y1="665" x2="914" y2="608"/><line pathLength="1" x1="1021" y1="219" x2="1160" y2="123"/><line pathLength="1" x1="1021" y1="219" x2="825" y2="200"/><line pathLength="1" x1="55" y1="508" x2="36" y2="664"/><line pathLength="1" x1="55" y1="508" x2="234" y2="587"/><line pathLength="1" x1="1070" y1="435" x2="973" y2="452"/><line pathLength="1" x1="1070" y1="435" x2="1177" y2="364"/><line pathLength="1" x1="973" y1="452" x2="914" y2="608"/><line pathLength="1" x1="973" y1="452" x2="1177" y2="364"/><line pathLength="1" x1="1176" y1="718" x2="1312" y2="751"/><line pathLength="1" x1="1176" y1="718" x2="1259" y2="593"/><line pathLength="1" x1="664" y1="505" x2="540" y2="508"/><line pathLength="1" x1="664" y1="505" x2="652" y2="368"/><line pathLength="1" x1="540" y1="508" x2="363" y2="526"/><line pathLength="1" x1="540" y1="508" x2="652" y2="368"/><line pathLength="1" x1="235" y1="89" x2="309" y2="172"/><line pathLength="1" x1="235" y1="89" x2="142" y2="276"/><line pathLength="1" x1="390" y1="316" x2="549" y2="303"/><line pathLength="1" x1="390" y1="316" x2="309" y2="172"/><line pathLength="1" x1="6" y1="318" x2="39" y2="212"/><line pathLength="1" x1="6" y1="318" x2="142" y2="276"/><line pathLength="1" x1="1334" y1="525" x2="1259" y2="593"/><line pathLength="1" x1="1334" y1="525" x2="1339" y2="340"/><line pathLength="1" x1="1259" y1="593" x2="1312" y2="751"/><line pathLength="1" x1="549" y1="303" x2="652" y2="368"/><line pathLength="1" x1="0" y1="115" x2="39" y2="212"/><line pathLength="1" x1="0" y1="115" x2="142" y2="276"/><line pathLength="1" x1="142" y1="276" x2="39" y2="212"/><line pathLength="1" x1="142" y1="276" x2="309" y2="172"/><line pathLength="1" x1="36" y1="664" x2="234" y2="587"/><line pathLength="1" x1="234" y1="587" x2="363" y2="526"/><line pathLength="1" x1="1339" y1="340" x2="1177" y2="364"/></g><g class="bg-dots"><circle class="" cx="453" cy="115" r="3"/><circle class="" cx="911" cy="55" r="3"/><circle class="" cx="750" cy="278" r="3"/><circle class="" cx="81" cy="386" r="3"/><circle class="" cx="98" cy="69" r="3"/><circle class="bg-amber" cx="594" cy="628" r="4"/><circle class="" cx="173" cy="170" r="3"/><circle class="bg-amber" cx="878" cy="720" r="4"/><circle class="" cx="1367" cy="35" r="3"/><circle class="" cx="1202" cy="220" r="3"/><circle class="" cx="432" cy="620" r="3"/><circle class="" cx="253" cy="442" r="3"/><circle class="" cx="894" cy="283" r="3"/><circle class="" cx="767" cy="48" r="3"/><circle class="" cx="440" cy="445" r="3"/><circle class="" cx="634" cy="228" r="3"/><circle class="" cx="1112" cy="531" r="3"/><circle class="" cx="735" cy="665" r="3"/><circle class="" cx="1021" cy="219" r="3"/><circle class="" cx="55" cy="508" r="3"/><circle class="" cx="1070" cy="435" r="3"/><circle class="" cx="973" cy="452" r="3"/><circle class="" cx="1176" cy="718" r="3"/><circle class="" cx="664" cy="505" r="3"/><circle class="bg-amber" cx="540" cy="508" r="4"/><circle class="" cx="235" cy="89" r="3"/><circle class="" cx="390" cy="316" r="3"/><circle class="" cx="825" cy="200" r="3"/><circle class="" cx="6" cy="318" r="3"/><circle class="" cx="1334" cy="525" r="3"/><circle class="" cx="1259" cy="593" r="3"/><circle class="" cx="549" cy="303" r="3"/><circle class="" cx="0" cy="115" r="3"/><circle class="" cx="142" cy="276" r="3"/><circle class="" cx="36" cy="664" r="3"/><circle class="" cx="652" cy="368" r="3"/><circle class="" cx="1160" cy="123" r="3"/><circle class="" cx="234" cy="587" r="3"/><circle class="" cx="498" cy="22" r="3"/><circle class="" cx="39" cy="212" r="3"/><circle class="" cx="363" cy="526" r="3"/><circle class="" cx="1339" cy="340" r="3"/><circle class="bg-amber" cx="1312" cy="751" r="4"/><circle class="" cx="309" cy="172" r="3"/><circle class="" cx="1177" cy="364" r="3"/><circle class="" cx="914" cy="608" r="3"/></g></svg>
+  <div class="container">
+    <div class="hero-body hero-grid">
+      <div class="hero-text">
+        <span class="pill">Pilotphase: Wir suchen Betriebe für erste Test-Gespräche</span>
+        <h1 id="hero-h">Was passiert, wenn Ihre wichtigste Fachkraft morgen fehlt?</h1>
+        <p class="lead">In vielen kleinen Betrieben hängt entscheidendes Wissen an einer einzigen Person. Fällt sie aus, reißt das Netz. Wir machen sichtbar, wo das bei Ihnen der Fall ist, und erarbeiten mit Ihnen einen Plan, das Wissen auf mehrere Schultern zu verteilen.</p>
+        <div class="actions">
+          <a class="btn btn-lg" href="#kontakt" data-absender="betrieb" id="hero-cta">Pilotgespräch anfragen</a>
+        </div>
+      </div>
+      <!-- Knowledge-network demo: data-state 1 = today, 2 = person A drops out, 3 = after the transfer plan. Logic in js/site.js. -->
+      <figure class="netdemo" id="netdemo" data-state="2">
+        <p class="netdemo-title">Schema: Ihr Wissensnetz</p>
+        <svg class="net" viewBox="0 0 384 340" aria-hidden="true" focusable="false">
+            <defs><symbol id="logo-mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="215 62" transform="rotate(-60 60 60)"/><circle cx="60" cy="60" r="18" fill="#E8A33D"/></symbol></defs>
+            <g class="links">
+<line class="l-a" x1="82" y1="94" x2="168" y2="40"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="94"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="148"/>
+<line class="l-a" x1="82" y1="94" x2="168" y2="202"/>
+<line class="l-keep" x1="76" y1="214" x2="168" y2="256"/>
+<line class="l-keep" x1="76" y1="300" x2="168" y2="310"/>
+<line class="l-new" x1="76" y1="214" x2="168" y2="40"/>
+<line class="l-new" x1="76" y1="300" x2="168" y2="94"/>
+<line class="l-new" x1="76" y1="214" x2="168" y2="148"/>
+<line class="l-new" x1="76" y1="300" x2="168" y2="202"/>
+            </g>
+<g class="task task-risk" style="--b:0.85s"><rect x="168" y="22" width="198" height="36" rx="18"/><text x="184" y="45">Anlage einstellen</text><g class="badge"><circle cx="364" cy="23" r="11"/><text x="364" y="28" text-anchor="middle">!</text></g><g class="seal"><circle class="seal-bg" cx="364" cy="23" r="17"/><circle class="seal-tint" cx="364" cy="23" r="17"/><use href="#logo-mark" x="349" y="8" width="30" height="30"/></g></g>
+<g class="task task-risk" style="--b:0.93s"><rect x="168" y="76" width="198" height="36" rx="18"/><text x="184" y="99">Angebote kalkulieren</text><g class="badge"><circle cx="364" cy="77" r="11"/><text x="364" y="82" text-anchor="middle">!</text></g><g class="seal"><circle class="seal-bg" cx="364" cy="77" r="17"/><circle class="seal-tint" cx="364" cy="77" r="17"/><use href="#logo-mark" x="349" y="62" width="30" height="30"/></g></g>
+<g class="task task-risk" style="--b:1.01s"><rect x="168" y="130" width="198" height="36" rx="18"/><text x="184" y="153">Stammkunden</text><g class="badge"><circle cx="364" cy="131" r="11"/><text x="364" y="136" text-anchor="middle">!</text></g><g class="seal"><circle class="seal-bg" cx="364" cy="131" r="17"/><circle class="seal-tint" cx="364" cy="131" r="17"/><use href="#logo-mark" x="349" y="116" width="30" height="30"/></g></g>
+<g class="task task-risk" style="--b:1.09s"><rect x="168" y="184" width="198" height="36" rx="18"/><text x="184" y="207">Lieferanten</text><g class="badge"><circle cx="364" cy="185" r="11"/><text x="364" y="190" text-anchor="middle">!</text></g><g class="seal"><circle class="seal-bg" cx="364" cy="185" r="17"/><circle class="seal-tint" cx="364" cy="185" r="17"/><use href="#logo-mark" x="349" y="170" width="30" height="30"/></g></g>
+<g class="task" style="--b:1.17s"><rect x="168" y="238" width="198" height="36" rx="18"/><text x="184" y="261">Rechnungen</text></g>
+<g class="task" style="--b:1.25s"><rect x="168" y="292" width="198" height="36" rx="18"/><text x="184" y="315">Material bestellen</text></g>
+            <g class="person person-a" style="--b:0.25s"><circle cx="52" cy="94" r="30"/><text x="52" y="102" text-anchor="middle">A</text></g>
+            <text class="gone" x="52" y="146" text-anchor="middle">fällt aus</text>
+            <g class="person" style="--b:0.37s"><circle cx="52" cy="214" r="24"/><text x="52" y="221" text-anchor="middle">B</text></g>
+            <g class="person" style="--b:0.49s"><circle cx="52" cy="300" r="24"/><text x="52" y="307" text-anchor="middle">C</text></g>
+          </svg>
+        <div class="netdemo-controls" role="group" aria-label="Schema Schritt für Schritt ansehen" hidden>
+          <button type="button" data-step="1" aria-pressed="false">Heute</button>
+          <button type="button" data-step="2" aria-pressed="true">Ausfall</button>
+          <button type="button" data-step="3" aria-pressed="false">Mit Plan</button>
+        </div>
+        <figcaption id="netdemo-caption">
+          <span data-caption="1">Heute: Person A trägt vier von sechs wichtigen Aufgaben allein.</span>
+          <span data-caption="2"><strong>Person A fällt aus:</strong> Für vier Aufgaben weiß niemand mehr, wie es geht.</span>
+          <span data-caption="3"><strong>Mit Plan:</strong> Jede Aufgabe ist <svg class="inline-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg> gesichert, weil mehrere Personen das Wissen haben. Fällt A aus, hält das Netz.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <!-- ============ PROBLEM ============ -->
 <section class="section" aria-labelledby="problem">
-  <div class="container split">
+  <div class="container">
     <div>
       <h2 id="problem">Wissen, das an einzelnen Personen hängt</h2>
       <p class="section-intro">Das fällt oft erst auf, wenn jemand ausfällt oder in den Ruhestand geht. Typische Beispiele:</p>
-      <div class="grid-3" style="grid-template-columns:1fr;">
+      <div class="grid-3">
         <!-- TODO (Team): Beispiele mit echten Aussagen aus den Interviews ersetzen, sobald vorhanden. -->
-        <div class="card"><h3>Die Einstellung</h3><p>Wie eine Anlage bei bestimmten Bedingungen eingestellt wird, weiß nur eine Mitarbeiterin. Aufgeschrieben ist es nirgends.</p></div>
-        <div class="card"><h3>Die Entscheidung</h3><p>Wie ein Angebot kalkuliert wird, entscheidet seit Jahren die Chefin oder der Chef aus Erfahrung.</p></div>
-        <div class="card"><h3>Der Kontakt</h3><p>Wichtige Kunden und Lieferanten kennen nur eine Person persönlich.</p></div>
+        <div class="card reveal"><h3>Die Einstellung</h3><p>Wie eine Anlage bei bestimmten Bedingungen eingestellt wird, weiß nur eine Mitarbeiterin. Aufgeschrieben ist es nirgends.</p></div>
+        <div class="card reveal"><h3>Die Entscheidung</h3><p>Wie ein Angebot kalkuliert wird, entscheidet seit Jahren die Chefin oder der Chef aus Erfahrung.</p></div>
+        <div class="card reveal"><h3>Der Kontakt</h3><p>Wichtige Kunden und Lieferanten kennen nur eine Person persönlich.</p></div>
       </div>
     </div>
-    <figure class="figure">
-      <svg viewBox="0 0 420 290" role="img" aria-label="Schema: Person A trägt drei kritische Aufgaben, Person B nur eine." width="420" height="290">
-        <g stroke="#1F4E79" stroke-width="2" opacity="0.55">
-          <line x1="102" y1="110" x2="240" y2="40"/>
-          <line x1="102" y1="110" x2="240" y2="110"/>
-          <line x1="102" y1="110" x2="240" y2="180"/>
-          <line x1="102" y1="250" x2="240" y2="250"/>
-        </g>
-        <g fill="#FFFFFF" stroke="#6F8296" stroke-width="1.5">
-          <rect x="240" y="20" width="170" height="40" rx="10"/>
-          <rect x="240" y="90" width="170" height="40" rx="10"/>
-          <rect x="240" y="160" width="170" height="40" rx="10"/>
-          <rect x="240" y="230" width="170" height="40" rx="10"/>
-        </g>
-        <g font-family="Public Sans, system-ui, sans-serif" font-size="13.5" fill="#1B2733">
-          <text x="252" y="45">Anlage einstellen</text>
-          <text x="252" y="115">Angebote kalkulieren</text>
-          <text x="252" y="185">Stammkunden-Kontakt</text>
-          <text x="252" y="255">Rechnungen schreiben</text>
-        </g>
-        <circle cx="70" cy="110" r="32" fill="#E8A33D"/>
-        <circle cx="70" cy="250" r="32" fill="#E3ECF4" stroke="#1F4E79" stroke-width="2"/>
-        <g font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="700" fill="#1B2733" text-anchor="middle">
-          <text x="70" y="118">A</text>
-          <text x="70" y="258">B</text>
-        </g>
-      </svg>
-      <figcaption>Ein Schema: Fällt Person A aus, sind gleich drei kritische Aufgaben betroffen.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -92,19 +111,28 @@
 <section class="section alt" id="ablauf" aria-labelledby="ablauf-h">
   <div class="container">
     <h2 id="ablauf-h">So funktioniert’s</h2>
-    <p class="section-intro">In drei Schritten von der Frage „Wer weiß was?“ zu einem konkreten Plan.</p>
-    <ol class="steps">
+    <p class="section-intro">In drei Schritten von der Frage „Wer weiß was?“ zu einem Wissensnetz, das den Ausfall einer Person verkraftet.</p>
+    <ol class="steps steps-flow" id="steps">
       <li>
-        <h3>Workshop im Betrieb</h3>
-        <p>Gemeinsam mit Geschäftsführung und Schlüsselpersonen erfassen wir Aufgaben, Entscheidungen und Kundenbeziehungen, die an einzelnen Personen hängen, und schätzen ein, was bei einem Ausfall verloren ginge.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line pathLength="1" x1="40" y1="30" x2="96" y2="16"/><line pathLength="1" x1="40" y1="30" x2="96" y2="45"/><line pathLength="1" x1="40" y1="30" x2="96" y2="74"/><line pathLength="1" x1="40" y1="74" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-ring" cx="26" cy="30" r="20"/><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/></svg>
+        <p class="step-kicker">Schritt 1 · Workshop im Betrieb</p>
+        <h3>Wissensnetz sichtbar machen</h3>
+        <p>Gemeinsam mit Geschäftsführung und Schlüsselpersonen erfassen wir, welche Aufgaben, Entscheidungen und Kundenbeziehungen an einzelnen Personen hängen, und schätzen ein, was bei einem Ausfall verloren ginge.</p>
+        <p class="step-result"><strong>Ergebnis:</strong> Sie sehen auf einen Blick, wer was weiß und wo nur eine Person das Wissen trägt.</p>
       </li>
       <li>
-        <h3>Priorisierter Transferplan</h3>
-        <p>Sie erhalten einen Plan: Welches Wissen wird zuerst weitergegeben, an wen und in welcher Form? Abgestimmt auf Ihren Betrieb.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line pathLength="1" x1="40" y1="30" x2="96" y2="16"/><line pathLength="1" x1="40" y1="30" x2="96" y2="45"/><line pathLength="1" x1="40" y1="30" x2="96" y2="74"/><line pathLength="1" x1="40" y1="74" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-badge" cx="148" cy="16" r="9"/><text class="m-num" x="148" y="20">1</text><circle class="m-badge" cx="148" cy="45" r="9"/><text class="m-num" x="148" y="49">2</text><circle class="m-badge" cx="148" cy="74" r="9"/><text class="m-num" x="148" y="78">3</text><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/></svg>
+        <p class="step-kicker">Schritt 2 · Transferplan</p>
+        <h3>Schwachstellen priorisieren</h3>
+        <p>Nicht alles ist gleich dringend. Wir legen mit Ihnen fest, welches Wissen zuerst weitergegeben wird, an wen und in welcher Form, abgestimmt auf Ihren Betrieb.</p>
+        <p class="step-result"><strong>Ergebnis:</strong> Ein priorisierter Plan mit klarer Reihenfolge.</p>
       </li>
       <li>
-        <h3>Umsetzung nach Bedarf</h3>
-        <p>Auf Wunsch unterstützen weitere Bausteine die Weitergabe, zum Beispiel digitale Werkzeuge.</p>
+        <svg class="mini" viewBox="0 0 164 90" aria-hidden="true" focusable="false"><g class="m-links"><line pathLength="1" x1="40" y1="30" x2="96" y2="16"/><line pathLength="1" x1="40" y1="30" x2="96" y2="45"/><line pathLength="1" x1="40" y1="74" x2="96" y2="74"/><line pathLength="1" class="m-new" x1="40" y1="74" x2="96" y2="16"/><line pathLength="1" class="m-new" x1="40" y1="74" x2="96" y2="45"/><line pathLength="1" class="m-new" x1="40" y1="30" x2="96" y2="74"/></g><rect class="m-task" x="96" y="7" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="36" width="44" height="18" rx="9"/><rect class="m-task" x="96" y="65" width="44" height="18" rx="9"/><circle class="m-a" cx="26" cy="30" r="14"/><circle class="m-b" cx="26" cy="74" r="11"/><circle class="m-seal-bg" cx="148" cy="16" r="10"/><use class="m-seal" href="#logo-mark" x="139" y="7" width="18" height="18"/><circle class="m-seal-bg" cx="148" cy="45" r="10"/><use class="m-seal" href="#logo-mark" x="139" y="36" width="18" height="18"/><circle class="m-seal-bg" cx="148" cy="74" r="10"/><use class="m-seal" href="#logo-mark" x="139" y="65" width="18" height="18"/></svg>
+        <p class="step-kicker">Schritt 3 · Umsetzung nach Bedarf</p>
+        <h3>Wissen verteilen</h3>
+        <p>Das Wissen wird Schritt für Schritt an weitere Personen weitergegeben. Auf Wunsch helfen dabei zusätzliche Bausteine, die wir gerade entwickeln.</p>
+        <p class="step-result"><strong>Ziel:</strong> Wichtiges Wissen liegt auf mehreren Schultern. Fällt jemand aus, hält das Netz.</p>
       </li>
     </ol>
   </div>
@@ -115,10 +143,39 @@
   <div class="container">
     <h2 id="bausteine">Bausteine für die Umsetzung</h2>
     <p class="section-intro">Welche Bausteine sinnvoll sind, hängt von Ihrem Betrieb ab. Wir entwickeln sie gerade; Ihr Feedback bestimmt, was zuerst entsteht.</p>
-    <div class="grid-3">
-      <div class="card"><h3>Know-how-Landkarte</h3><p>Zeigt, wo kritisches Wissen liegt, wer es sonst noch beherrscht und an welche Stellen es weitergegeben werden sollte.</p></div>
-      <div class="card"><h3>Prozess- und How-to-Bibliothek</h3><p>Kurze Videos, Fotos und Checklisten, direkt am Arbeitsplatz aufgenommen und an einem Ort auffindbar.</p></div>
-      <div class="card"><h3>90-Tage-Transferfahrplan</h3><p>Ein strukturierter Plan mit regelmäßigen Check-ins. Am Ende steht ein Übergabebericht, der dokumentiert, welches Wissen unabhängig von Einzelpersonen gesichert ist.</p></div>
+    <div class="modules">
+      <article class="module reveal">
+        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/></svg></div>
+        <div class="module-body">
+          <p class="status">In Entwicklung</p>
+          <h3>Know-how-Landkarte</h3>
+          <p>Zeigt, wo kritisches Wissen liegt, wer es sonst noch beherrscht und an welche Stellen es weitergegeben werden sollte.</p>
+        </div>
+      </article>
+      <article class="module reveal">
+        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="6" y="8" width="36" height="26" rx="4"/><path d="M21 16l9 5-9 5z"/><path d="M12 41h24"/></svg></div>
+        <div class="module-body">
+          <p class="status">In Entwicklung</p>
+          <h3>Prozess- und How-to-Bibliothek</h3>
+          <p>Kurze Videos, Fotos und Checklisten, direkt am Arbeitsplatz aufgenommen und an einem Ort auffindbar.</p>
+        </div>
+      </article>
+      <article class="module reveal">
+        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M16 30l5 5 10-10"/></svg></div>
+        <div class="module-body">
+          <p class="status">In Entwicklung</p>
+          <h3>90-Tage-Transferfahrplan</h3>
+          <p>Ein strukturierter Plan mit regelmäßigen Check-ins. Am Ende steht ein Übergabebericht, der dokumentiert, welches Wissen unabhängig von Einzelpersonen gesichert ist.</p>
+        </div>
+      </article>
+      <article class="module module-open reveal">
+        <div class="module-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect x="7" y="7" width="34" height="34" rx="7" stroke-dasharray="5 4"/><path d="M24 16v16M16 24h16"/></svg></div>
+        <div class="module-body">
+          <p class="status">Gemeinsam mit Ihnen</p>
+          <h3>Neue Bausteine nach Ihrem Bedarf</h3>
+          <p>Fehlt Ihnen ein Werkzeug, das genau zu Ihren Abläufen passt? Was Betriebe in der Pilotphase brauchen, entwickeln wir mit ihnen gemeinsam als neue Bausteine weiter.</p>
+        </div>
+      </article>
     </div>
     <!-- TODO (Team): Preise erst hier ergänzen, wenn das Team sie festgelegt hat (Annahme 1/2). -->
     <p class="notice">Umfang und Konditionen besprechen wir in der Pilotphase persönlich mit Ihnen.</p>
@@ -128,14 +185,13 @@
 <!-- ============ FÜR WEN ============ -->
 <section class="section alt" aria-labelledby="fuerwen">
   <div class="container">
-    <h2 id="fuerwen">Für wen wir das machen</h2>
-    <p class="section-intro">Für inhabergeführte Betriebe und Familienunternehmen mit weniger als 50 Beschäftigten, wenn erfahrene Personen das Unternehmen tragen.</p>
-    <ul class="tags">
-      <li>Weniger als 50 Beschäftigte</li>
-      <li>Inhabergeführt</li>
-      <li>Produzierendes Gewerbe und Handwerk</li>
-      <li>Erfahrene Schlüsselpersonen</li>
+    <h2 id="fuerwen">Passt das zu Ihrem Betrieb?</h2>
+    <ul class="selfcheck">
+      <li class="reveal"><span class="q-mark" aria-hidden="true">?</span><span>Gibt es Aufgaben, die nur eine Person wirklich beherrscht?</span></li>
+      <li class="reveal"><span class="q-mark" aria-hidden="true">?</span><span>Geht in den nächsten Jahren jemand mit viel Erfahrung in den Ruhestand?</span></li>
+      <li class="reveal"><span class="q-mark" aria-hidden="true">?</span><span>Wüssten Sie, wer einspringt, wenn morgen jemand länger ausfällt?</span></li>
     </ul>
+    <p class="selfcheck-end">Wenn Sie bei einer dieser Fragen zögern, lohnt sich ein Gespräch. <a href="#kontakt" data-absender="betrieb">Pilotgespräch anfragen <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
@@ -164,8 +220,14 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
 <section class="section alt" id="team" aria-labelledby="team-h">
   <div class="container">
     <h2 id="team-h">Wer wir sind</h2>
-    <!-- TODO (Team): Namen und Fotos ergänzen (mit Einverständnis jedes Mitglieds). Prüfen, ob die TU München im Kursrahmen öffentlich genannt werden darf. -->
-    <p class="section-intro" style="margin-bottom:0">Wir sind Master-Studierende der TU München und entwickeln Kernwissen im Rahmen eines Gründungskurses. Wir testen gerade, ob und wie dieses Angebot kleinen Betrieben hilft. Deshalb sind Gespräche und ehrliches Feedback für uns besonders wertvoll.</p>
+    <!-- TODO (Team): Fotos ergänzen (mit Einverständnis jedes Mitglieds; dann die Initialen durch das Bild ersetzen). Prüfen, ob die TU München im Kursrahmen öffentlich genannt werden darf. -->
+    <p class="section-intro">Wir sind Master-Studierende der TU München und entwickeln Kernwissen im Rahmen eines Gründungskurses. Wir testen gerade, ob und wie dieses Angebot kleinen Betrieben hilft.</p>
+    <ul class="team-grid">
+      <li class="person-card reveal"><span class="avatar" aria-hidden="true">MB</span><span class="person-name">Moritz Bialke</span></li>
+      <li class="person-card reveal"><span class="avatar" aria-hidden="true">TW</span><span class="person-name">Tim Wahle</span></li>
+      <li class="person-card reveal"><span class="avatar" aria-hidden="true">JZ</span><span class="person-name">Jannik Ziaja</span></li>
+      <li class="person-card reveal"><span class="avatar" aria-hidden="true">FZ</span><span class="person-name">Felix Zimmermann</span></li>
+    </ul>
   </div>
 </section>
 
