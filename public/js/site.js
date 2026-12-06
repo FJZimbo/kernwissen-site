@@ -149,29 +149,45 @@
     controls.hidden = false;
     stepBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        if (timer) { clearInterval(timer); }
+        if (timer) { clearTimeout(timer); }
         timer = false;
+        demo.classList.remove("autoplay");
         demo.classList.add("built");
         caption.setAttribute("aria-live", "polite");
         showStep(Number(b.getAttribute("data-step")));
       });
     });
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var startCycle = function () {
-      if (reduce || timer === false) { return; }
-      var current = 1;
-      timer = setInterval(function () { current = current % 3 + 1; showStep(current); }, 3500);
+    var STEP_MS = 3200;
+    var current = 1;
+    // Switches Heute -> Ausfall -> Mit Plan -> Heute ... by itself until a visitor clicks a step.
+    var tick = function () {
+      if (timer === false) { return; }
+      demo.style.setProperty("--dur", STEP_MS + "ms");
+      demo.classList.add("autoplay");
+      timer = setTimeout(function () {
+        if (timer === false) { return; }
+        current = current % 3 + 1;
+        showStep(current);
+        tick();
+      }, STEP_MS);
     };
+    var startCycle = function () { if (!reduce && timer !== false) { tick(); } };
     if (document.documentElement.classList.contains("motion")) {
-      // Build the schema once it is on screen, then start cycling.
+      // Build the schema once it is on screen, then start switching.
       showStep(1);
-      var buildObs = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) { return; }
-        buildObs.disconnect();
+      var built = false;
+      var build = function () {
+        if (built) { return; }
+        built = true;
         demo.classList.add("building");
-        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 3000);
-      }, { threshold: 0.35 });
+        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 2600);
+      };
+      var buildObs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { buildObs.disconnect(); build(); }
+      }, { threshold: 0.25 });
       buildObs.observe(demo);
+      setTimeout(build, 6000); // safety net, e.g. in embedded previews
     } else if (!reduce) {
       showStep(1);
       startCycle();
@@ -226,7 +242,12 @@
         ticking = true;
         window.requestAnimationFrame(function () {
           var y = window.scrollY;
-          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px"); }
+          if (y < hero.offsetHeight) {
+            bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px");
+            bg.style.setProperty("--fade", Math.max(0, 1 - y / (hero.offsetHeight * 0.6)).toFixed(3));
+          } else {
+            bg.style.setProperty("--fade", "0");
+          }
           ticking = false;
         });
       }, { passive: true });
