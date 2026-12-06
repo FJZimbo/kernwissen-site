@@ -183,4 +183,36 @@
       topbar.classList.add("show-cta");
     }
   }
+  // 7) Scroll animations (only when <html> has the class "motion", see index.html <head>).
+  if (document.documentElement.classList.contains("motion")) {
+    var groups = new Map();
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      var list = groups.get(el.parentNode) || [];
+      el.style.setProperty("--i", String(list.length));
+      list.push(el);
+      groups.set(el.parentNode, list);
+    });
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); revealer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { revealer.observe(el); });
+
+    // Gentle parallax for the background network in the hero.
+    var bg = document.querySelector(".hero-bg");
+    var hero = document.querySelector(".hero");
+    if (bg && hero) {
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) { return; }
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var y = window.scrollY;
+          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px"); }
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+  }
 })();
