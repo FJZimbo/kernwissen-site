@@ -160,4 +160,27 @@
       timer = setInterval(function () { current = current % 3 + 1; showStep(current); }, 3500);
     }
   }
+  // 6) Top bar: mobile menu, shadow once scrolled, CTA only after the hero button has left the screen.
+  var topbar = document.querySelector(".topbar");
+  var menuBtn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("hauptnav");
+  if (menuBtn && nav) {
+    var setMenu = function (open) { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  }
+  if (topbar) {
+    var onScroll = function () { topbar.classList.toggle("is-stuck", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    var heroCta = document.getElementById("hero-cta");
+    if (heroCta && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        topbar.classList.toggle("show-cta", !entries[0].isIntersecting);
+      }, { rootMargin: "-72px 0px 0px 0px" }).observe(heroCta);
+    } else {
+      topbar.classList.add("show-cta");
+    }
+  }
 })();
