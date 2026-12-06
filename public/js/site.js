@@ -89,6 +89,8 @@
     document.getElementById("msg-label").textContent = isOrg ? "Ihre Einschätzung" : "Nachricht";
     document.getElementById("msg-hint").hidden = !isOrg;
     document.getElementById("submit-btn").textContent = isOrg ? "Einschätzung senden" : "Anfrage senden";
+    // E-mail subject in the team inbox (Formspree special field).
+    document.getElementById("betreff").value = "Kernwissen: neue " + (isOrg ? "Einschätzung (Organisation)" : "Anfrage (Betrieb)");
   }
   if (form) {
     form.querySelectorAll('input[name="absender"]').forEach(function (r) {
@@ -113,11 +115,18 @@
         err.classList.add("show");
         return;
       }
+      // Sending state: prevents double submits.
+      var btn = document.getElementById("submit-btn");
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Wird gesendet …";
+      var done = function () { btn.disabled = false; btn.textContent = label; };
       fetch(action, {
         method: "POST",
         body: new FormData(form),
         headers: { Accept: "application/json" }
       }).then(function (res) {
+        done();
         if (res.ok) {
           var absender = form.querySelector('input[name="absender"]:checked').value;
           form.reset();
@@ -128,6 +137,7 @@
           throw new Error("bad status");
         }
       }).catch(function () {
+        done();
         err.textContent = "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal." + mailHint;
         err.classList.add("show");
       });

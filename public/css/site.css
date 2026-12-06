@@ -355,3 +355,6 @@ code { background: var(--tint); padding: 0.1rem 0.4rem; border-radius: 6px; font
 @keyframes kw-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .netdemo.autoplay .netdemo-controls button[aria-pressed="true"]::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 5px; height: 3px; border-radius: 2px; background: var(--amber); transform-origin: left; animation: kw-progress var(--dur, 3.2s) linear forwards; }
 @media (prefers-reduced-motion: reduce) { .netdemo.autoplay .netdemo-controls button[aria-pressed="true"]::after { animation: none; transform: scaleX(1); } }
+
+/* Submit button while the form is sending */
+.btn:disabled { opacity: 0.6; cursor: wait; }

@@ -210,7 +210,7 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
       <a class="btn btn-navy" id="mail-link" href="mailto:">Per E-Mail weiterempfehlen</a>
       <a class="btn" href="#kontakt" data-absender="organisation">Ihre Einschätzung senden</a>
       <!-- TODO (Team): echten Link zum 3-Fragen-Feedbackformular eintragen, dann erscheint der Button. -->
-      <a class="btn" id="feedback-link" href="FEEDBACK_LINK_HIER_EINTRAGEN">Feedback geben (3 Fragen)</a>
+      <a class="btn" id="feedback-link" href="https://forms.gle/dKjwGtvM6s2kGr1V9">Feedback geben (3 Fragen)</a>
     </div>
     <p class="notice" id="copy-msg" role="status"></p>
   </div>
@@ -236,8 +236,8 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
   <div class="container">
     <h2 id="kontakt-h">Kontakt aufnehmen</h2>
     <p class="section-intro">Betriebe fragen hier ein unverbindliches Pilotgespräch an. Kammern, Verbände und Beratungen schicken uns hier ihre Einschätzung. Wir melden uns bei Ihnen.</p>
-    <!-- TODO (Team): action durch die Adresse Ihres Formulardienstes ersetzen (siehe README). -->
-    <form class="form" id="kontakt-form" method="post" action="FORMULAR_ADRESSE_HIER_EINTRAGEN">
+    <!-- Form service: Formspree (notifications go to the team inbox). -->
+    <form class="form" id="kontakt-form" method="post" action="https://formspree.io/f/mnpvqzow">
       <fieldset class="choice">
         <legend>Sie schreiben uns als *</legend>
         <label><input type="radio" name="absender" value="betrieb" checked required><span>Betrieb <span class="hint">(Inhaber/in oder Geschäftsführung)</span></span></label>
@@ -260,6 +260,7 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
       <label><span><span id="msg-label">Nachricht</span> <span class="hint">(optional)</span></span>
         <span class="field-hint" id="msg-hint" hidden>Zum Beispiel: Ist das Thema für Ihre Mitglieder oder Kunden relevant? Würden Sie uns weiterempfehlen?</span>
         <textarea name="nachricht" aria-describedby="msg-hint"></textarea></label>
+      <input type="hidden" name="_subject" id="betreff" value="Kernwissen: neue Anfrage (Betrieb)">
       <div class="hp" aria-hidden="true"><label>Bitte leer lassen<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" name="datenschutz" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden. *</span></label>
       <p class="notice" id="ref-note" hidden></p>
@@ -268,7 +269,7 @@ Das Team sucht Betriebe für erste, unverbindliche Gespräche. Mehr Informatione
       <div class="msg err" id="form-err" role="alert"></div>
     </form>
     <!-- TODO (Team): echte Kontakt-E-Mail an beiden Stellen eintragen, dann erscheint die Zeile. -->
-    <p class="notice" id="kontakt-mail-p" hidden>Lieber per E-Mail? Schreiben Sie uns an <a id="kontakt-mail" href="mailto:KONTAKT_EMAIL_HIER_EINTRAGEN">KONTAKT_EMAIL_HIER_EINTRAGEN</a>.</p>
+    <p class="notice" id="kontakt-mail-p" hidden>Lieber per E-Mail? Schreiben Sie uns an <a id="kontakt-mail" href="mailto:kernwissen.team@gmail.com">kernwissen.team@gmail.com</a>.</p>
   </div>
 </section>
 
