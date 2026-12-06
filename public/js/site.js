@@ -135,7 +135,7 @@
   }
   // 5) Knowledge-network demo in the hero: builds itself once on screen, then cycles
   //    today -> A drops out -> with plan. Any click on a step stops the cycle.
-  //    No build animation and no automatic cycle with reduced motion.
+  //    With reduced motion: no build animation, states switch without transitions.
   var demo = document.getElementById("netdemo");
   if (demo) {
     var controls = demo.querySelector(".netdemo-controls");
@@ -157,8 +157,7 @@
         showStep(Number(b.getAttribute("data-step")));
       });
     });
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var STEP_MS = 3200;
+    var STEP_MS = 2200;
     var current = 1;
     // Switches Heute -> Ausfall -> Mit Plan -> Heute ... by itself until a visitor clicks a step.
     var tick = function () {
@@ -172,7 +171,7 @@
         tick();
       }, STEP_MS);
     };
-    var startCycle = function () { if (!reduce && timer !== false) { tick(); } };
+    var startCycle = function () { if (timer !== false) { tick(); } };
     if (document.documentElement.classList.contains("motion")) {
       // Build the schema once it is on screen, then start switching.
       showStep(1);
@@ -181,14 +180,15 @@
         if (built) { return; }
         built = true;
         demo.classList.add("building");
-        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 2600);
+        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 1500);
       };
       var buildObs = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { buildObs.disconnect(); build(); }
       }, { threshold: 0.25 });
       buildObs.observe(demo);
       setTimeout(build, 6000); // safety net, e.g. in embedded previews
-    } else if (!reduce) {
+    } else {
+      // Reduced motion: no build animation, but the states still switch (without transitions).
       showStep(1);
       startCycle();
     }
@@ -211,6 +211,7 @@
     if (heroCta && "IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         topbar.classList.toggle("show-cta", !entries[0].isIntersecting);
+        document.documentElement.classList.toggle("past-hero", !entries[0].isIntersecting);
       }, { rootMargin: "-72px 0px 0px 0px" }).observe(heroCta);
     } else {
       topbar.classList.add("show-cta");
@@ -236,18 +237,36 @@
     var bg = document.querySelector(".hero-bg");
     var hero = document.querySelector(".hero");
     if (bg && hero) {
+      // Draw the background net by scroll position: what is on screen draws from top to bottom,
+      // the rest draws as it scrolls into view.
+      var bgParts = Array.prototype.map.call(bg.querySelectorAll("line, circle"), function (el) {
+        return { el: el, top: el.getBoundingClientRect().top + window.scrollY };
+      }).sort(function (a, b) { return a.top - b.top; });
+      var drawBg = function () {
+        var y = window.scrollY;
+        var limit = y + window.innerHeight * 0.9 + y * 0.3; // + parallax shift
+        bgParts.forEach(function (part) {
+          if (part.done || part.top > limit) { return; }
+          part.done = true;
+          var delay = Math.min(1.4, Math.max(0, (part.top - y) / window.innerHeight) * 1.4);
+          part.el.style.transitionDelay = delay.toFixed(2) + "s";
+          part.el.classList.add("on");
+        });
+      };
+      var startBg = function () { window.requestAnimationFrame(function () { window.requestAnimationFrame(drawBg); }); };
+      if (document.hidden) {
+        document.addEventListener("visibilitychange", function onVis() {
+          if (!document.hidden) { document.removeEventListener("visibilitychange", onVis); startBg(); }
+        });
+      } else { startBg(); }
       var ticking = false;
       window.addEventListener("scroll", function () {
         if (ticking) { return; }
         ticking = true;
         window.requestAnimationFrame(function () {
           var y = window.scrollY;
-          if (y < hero.offsetHeight) {
-            bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px");
-            bg.style.setProperty("--fade", Math.max(0, 1 - y / (hero.offsetHeight * 0.6)).toFixed(3));
-          } else {
-            bg.style.setProperty("--fade", "0");
-          }
+          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px"); }
+          drawBg();
           ticking = false;
         });
       }, { passive: true });
