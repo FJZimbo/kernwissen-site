@@ -243,7 +243,7 @@
       }).sort(function (a, b) { return a.top - b.top; });
       var drawBg = function () {
         var y = window.scrollY;
-        var limit = y + window.innerHeight * 0.9 + y * 0.3; // + parallax shift
+        var limit = y + window.innerHeight * 0.9 + y * 0.2; // + parallax shift
         bgParts.forEach(function (part) {
           if (part.done || part.top > limit) { return; }
           part.done = true;
@@ -264,7 +264,7 @@
         ticking = true;
         window.requestAnimationFrame(function () {
           var y = window.scrollY;
-          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.3).toFixed(1) + "px"); }
+          if (y < hero.offsetHeight) { bg.style.setProperty("--py", (y * 0.2).toFixed(1) + "px"); }
           drawBg();
           ticking = false;
         });
