@@ -133,8 +133,9 @@
       });
     });
   }
-  // 5) Knowledge-network demo in the hero: cycles today -> A drops out -> with plan.
-  //    Any click on a step stops the automatic cycle. No automatic cycle with reduced motion.
+  // 5) Knowledge-network demo in the hero: builds itself once on screen, then cycles
+  //    today -> A drops out -> with plan. Any click on a step stops the cycle.
+  //    No build animation and no automatic cycle with reduced motion.
   var demo = document.getElementById("netdemo");
   if (demo) {
     var controls = demo.querySelector(".netdemo-controls");
@@ -148,16 +149,32 @@
     controls.hidden = false;
     stepBtns.forEach(function (b) {
       b.addEventListener("click", function () {
-        if (timer) { clearInterval(timer); timer = null; }
+        if (timer) { clearInterval(timer); }
+        timer = false;
+        demo.classList.add("built");
         caption.setAttribute("aria-live", "polite");
         showStep(Number(b.getAttribute("data-step")));
       });
     });
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce) {
+    var startCycle = function () {
+      if (reduce || timer === false) { return; }
       var current = 1;
-      showStep(1);
       timer = setInterval(function () { current = current % 3 + 1; showStep(current); }, 3500);
+    };
+    if (document.documentElement.classList.contains("motion")) {
+      // Build the schema once it is on screen, then start cycling.
+      showStep(1);
+      var buildObs = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) { return; }
+        buildObs.disconnect();
+        demo.classList.add("building");
+        setTimeout(function () { demo.classList.add("built"); startCycle(); }, 3000);
+      }, { threshold: 0.35 });
+      buildObs.observe(demo);
+    } else if (!reduce) {
+      showStep(1);
+      startCycle();
     }
   }
   // 6) Top bar: mobile menu, shadow once scrolled, CTA only after the hero button has left the screen.
@@ -214,5 +231,24 @@
         });
       }, { passive: true });
     }
+  }
+  // 8) "So funktioniert's": steps light up one after another while scrolling.
+  //    Side by side (desktop), each further step needs ~220 px more scrolling; stacked (phone), each card uses its own position.
+  var stepItems = document.querySelectorAll("#steps > li");
+  if (stepItems.length && document.documentElement.classList.contains("motion")) {
+    var stepTick = false;
+    var updateSteps = function () {
+      stepTick = false;
+      var vh = window.innerHeight;
+      var sideBySide = stepItems.length > 1 && stepItems[0].offsetTop === stepItems[1].offsetTop;
+      var listTop = stepItems[0].parentNode.getBoundingClientRect().top;
+      stepItems.forEach(function (li, i) {
+        var top = sideBySide ? listTop + i * 220 : li.getBoundingClientRect().top;
+        if (top < vh * 0.78) { li.classList.add("in"); }
+      });
+    };
+    window.addEventListener("scroll", function () { if (!stepTick) { stepTick = true; window.requestAnimationFrame(updateSteps); } }, { passive: true });
+    window.addEventListener("resize", updateSteps);
+    updateSteps();
   }
 })();
