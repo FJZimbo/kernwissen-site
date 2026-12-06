@@ -213,3 +213,13 @@ code { background: var(--tint); padding: 0.1rem 0.4rem; border-radius: 6px; font
   .steps-flow { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
   .steps-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -1.55rem; top: 3.2rem; color: var(--navy); font-weight: 700; font-size: 1.3rem; }
 }
+
+/* Logo as "gesichert" seal (exact logo via <symbol id="logo-mark">; ring = white on navy, navy on white) */
+.net .seal { color: var(--paper); opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.35s 0.35s, transform 0.35s 0.35s; }
+.net .seal-bg { fill: var(--navy); }
+.net .seal-tint { fill: rgba(255, 255, 255, 0.06); }
+.netdemo[data-state="3"] .seal { opacity: 1; transform: scale(1); }
+.inline-mark { width: 1.15em; height: 1.15em; vertical-align: -0.2em; color: var(--paper); }
+.mini .m-seal { color: var(--navy); }
+.mini .m-seal-bg { fill: var(--white); }
+@media (prefers-reduced-motion: reduce) { .net .seal { transition: none !important; } }
